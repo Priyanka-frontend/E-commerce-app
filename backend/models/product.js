@@ -21,5 +21,8 @@ const productSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// ✅ SAFE MODEL EXPORT (IMPORTANT)
-export default mongoose.model("Product", productSchema);
+// ✅ SAFE MODEL EXPORT
+const Product =
+  mongoose.models.Product || mongoose.model("Product", productSchema);
+
+export default Product;
